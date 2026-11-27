@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+class Payment {
+public:
+    // Cash Payment
+    void processPayment(int amount) {
+        cout << "Cash Payment: " << amount << endl;
+    }
+
+    // Card Payment
+    void processPayment(int amount, int fee) {
+        cout << "Card Payment: " << amount + fee << endl;
+    }
+
+    // Mobile Payment
+    void processPayment(int amount, int fee, int discount) {
+        cout << "Mobile Payment: " << amount + fee - discount << endl;
+    }
+};
+
+int main() {
+    Payment p;
+
+    p.processPayment(1000);
+    p.processPayment(1000, 50);
+    p.processPayment(1000, 50, 100);
+
+    return 0;
+}
