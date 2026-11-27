@@ -1,0 +1,23 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+int main() {
+    string title;
+
+    ofstream file("borrowed_books.txt", ios::app);
+
+    cout << "Enter book title: ";
+    getline(cin, title);
+
+    if (file.is_open()) {
+        file << title << endl;
+        cout << "Book title successfully stored." << endl;
+        file.close();
+    } else {
+        cout << "Error opening file." << endl;
+    }
+
+    return 0;
+}
