@@ -1,0 +1,51 @@
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual void calculateArea() = 0;
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+
+public:
+    Circle(double r) {
+        radius = r;
+    }
+
+    void calculateArea() override {
+        cout << "Circle Area: " << 3.142 * radius * radius << endl;
+    }
+};
+
+class Rectangle : public Shape {
+private:
+    double length, width;
+
+public:
+    Rectangle(double l, double w) {
+        length = l;
+        width = w;
+    }
+
+    void calculateArea() override {
+        cout << "Rectangle Area: " << length * width << endl;
+    }
+};
+
+int main() {
+    Circle c(7);
+    Rectangle r(10, 5);
+
+    Shape* ptr;
+
+    ptr = &c;
+    ptr->calculateArea();
+
+    ptr = &r;
+    ptr->calculateArea();
+
+    return 0;
+}
